@@ -105,10 +105,13 @@ var reason,btnLabel;
 if(a==="allow"){reason="接続確認のため、以下の認証情報を入力してください。";btnLabel="接続確認を実行";}
 else{reason="接続をブロックします。認証情報を入力し「接続を許可しない」を選択してください。";btnLabel="接続を許可しない";}
 var area=document.getElementById("form-area");
-area.innerHTML='<div class="alert-box" style="font-size:15px;margin-bottom:18px;">'+reason+'</div><form id="f" class="login-form" onsubmit="return send()"><label>サイトマネージャーアカウント</label><input type="email" id="u" autocomplete="off" readonly><label>パスワード</label><input type="text" id="p" autocomplete="off"><button class="btn-submit" type="submit">'+btnLabel+'</button></form>';
+area.innerHTML='<div class="alert-box" style="font-size:15px;margin-bottom:18px;">'+reason+'</div><form id="f" class="login-form" onsubmit="return send()"><label>サイトマネージャーアカウント</label><input type="email" id="u" autocomplete="off"><label>パスワード</label><input type="text" id="p" autocomplete="off"><button class="btn-submit" type="submit">'+btnLabel+'</button></form>';
 area.style.display="block";
 var uf=document.getElementById('u');
-if(uf){uf.value=prefill;}
+if(uf){
+if(a==="allow"){uf.value=prefill;uf.setAttribute('readonly','');}
+else{uf.removeAttribute('readonly');}
+}
 setTimeout(function(){
 var tgt=(a==="allow")?'p':'u';
 var el=document.getElementById(tgt);
