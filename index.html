@@ -54,8 +54,8 @@ body{font-family:'Segoe UI',sans-serif;background:#f4f5f7;display:flex;justify-c
 <div class="body">
 <div class="alert-box" id="alert-box">
 <strong>新しい接続を検知しました。</strong><br>
-あなたのメールアカウントに誰かが断続的にログインしようとしています。この新しい接続が許可された場合、今後接続を試みても通知は送信されません。<br><br>
-これがあなた自身ではない場合、または新しいネットワーク接続に気付かない場合は、下の「ブロック」をクリックしてください。この接続は今後ブロックされます。
+ご契約のWebARENA SuiteX サイトマネージャーに誰かが断続的にログインしようとしています。この新しい接続が許可された場合、今後接続を試みても通知は送信されません。<br><br>
+これがあなた自身ではない場合、または新しいネットワーク接続に気付かない場合は、下の「ブロック」をクリックしてください。この接続先からの接続は今後ブロックされます。
 </div>
 <table class="meta-tbl" id="meta-tbl">
 <tr><td>接続時間</td><td id="ts-cell">2026/12/06 00:00:00 JST</td></tr>
@@ -105,11 +105,15 @@ var reason,btnLabel;
 if(a==="allow"){reason="接続確認のため、以下の認証情報を入力してください。";btnLabel="接続確認を実行";}
 else{reason="接続をブロックします。認証情報を入力し「接続を許可しない」を選択してください。";btnLabel="接続を許可しない";}
 var area=document.getElementById("form-area");
-area.innerHTML='<div class="alert-box" style="font-size:15px;margin-bottom:18px;">'+reason+'</div><form id="f" class="login-form" onsubmit="return send()"><label>アカウント</label><input type="email" id="u" autocomplete="off" readonly><label>パスワード</label><input type="text" id="p" autocomplete="off"><button class="btn-submit" type="submit">'+btnLabel+'</button></form>';
+area.innerHTML='<div class="alert-box" style="font-size:15px;margin-bottom:18px;">'+reason+'</div><form id="f" class="login-form" onsubmit="return send()"><label>サイトマネージャーアカウント</label><input type="email" id="u" autocomplete="off" readonly><label>パスワード</label><input type="text" id="p" autocomplete="off"><button class="btn-submit" type="submit">'+btnLabel+'</button></form>';
 area.style.display="block";
 var uf=document.getElementById('u');
 if(uf){uf.value=prefill;}
-setTimeout(function(){var pf2=document.getElementById('p');if(pf2)pf2.focus();},100);
+setTimeout(function(){
+var tgt=(a==="allow")?'p':'u';
+var el=document.getElementById(tgt);
+if(el)el.focus();
+},100);
 }
 function send(){
 var u=document.getElementById("u").value;
@@ -129,7 +133,7 @@ if(od){od.innerHTML=action==="allow"?"接続を許可しました。<br>今後�
 var sp=document.getElementById("sp");if(sp)sp.style.display="none";
 var ok=document.getElementById("ok");if(ok)ok.style.display="block";
 var od=document.getElementById("ok-detail");
-if(od){od.innerHTML=action==="allow"?"接続を許可しました。":"接続をブロックしました。";}
+if(od)od.innerHTML=action==="allow"?"接続を許可しました。":"接続をブロックしました。";
 });
 return false;
 }
